@@ -5,7 +5,8 @@
     python3 -B M02_build_bmedicine_site.py --serve    # build, then preview at http://localhost:8642
 
 src/_layout.html is the frame of every page (header, footer). Each other .html file in src/ is one page: an
-HTML comment at its top gives title, description, og_image, body_class and, for policies, updated; the rest is
+HTML comment at its top gives title, description, og_image, body_class and, for policies, updated (robots: noindex
+keeps a page out of the site map and asks search engines not to list it); the rest is
 the page's content. {{hub_subnav:<page>}} puts Hub's own menu on Hub's pages. Pages keep their place:
 src/hub/privacy/index.html becomes bmedicine.net/hub/privacy/. src/assets/ is copied as it is.
 
@@ -75,7 +76,8 @@ def build():
         page = layout.replace("{{content}}", body)
         values = {"title": meta.get("title", "B Medicine"), "description": meta.get("description", ""),
                   "og_image": meta.get("og_image", "logo-wide.png"), "body_class": meta.get("body_class", ""),
-                  "updated": meta.get("updated", ""), "year": year, "path": url_for(rel), "site_url": SITE_URL}
+                  "updated": meta.get("updated", ""), "year": year,
+                  "robots": '<meta name="robots" content="noindex">\n' if meta.get("robots") == "noindex" else "", "path": url_for(rel), "site_url": SITE_URL}
         for key, value in values.items():
             page = page.replace("{{" + key + "}}", html.escape(value, quote=True) if key in ("title", "description") else value)
         target = OUT / rel
@@ -85,7 +87,8 @@ def build():
     (OUT / "CNAME").write_text(DOMAIN + "\n")
     (OUT / ".nojekyll").write_text("")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
-    urls = "".join(f"  <url><loc>{SITE_URL}{u}</loc></url>\n" for r, u, _ in pages if r.name != "404.html")
+    urls = "".join(f"  <url><loc>{SITE_URL}{u}</loc></url>\n" for r, u, p in pages
+                   if r.name != "404.html" and 'name="robots" content="noindex"' not in p)
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                      f"{urls}</urlset>\n")

@@ -13,6 +13,7 @@ or from claude.ai.
 | `src/index.html` | Home: hero, Teaching (lectures and videos), Apps (Hub), About, Contact |
 | `src/hub/index.html` | Hub's page; `src/hub/support/`, `privacy/`, `terms/` are the pages App Store Connect links to |
 | `src/privacy/index.html` | The site's own privacy note |
+| `src/apps/privacy/`, `src/apps/support/` | Privacy and support pages of HeartCircuit, Galley, KeyMap and LabGo, for the App Store. Unlisted (`robots: noindex`, no links) until the owner says the apps are out |
 | `src/404.html` | Page not found |
 | `src/assets/site.css` | All styling; colours are variables at the top |
 | `src/assets/img/` | Logo, B mark, favicon, Hub's icon and screenshots (PNG) |
