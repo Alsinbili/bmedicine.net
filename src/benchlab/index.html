@@ -1,0 +1,132 @@
+<!--
+title: BenchLab: from the bench to the freezer | B Medicine
+description: BenchLab keeps the record of a laboratory sitting and where each tube is stored. Try a short simulation with made-up samples.
+og_image: benchlab-box.png
+body_class: benchlab
+robots: noindex
+-->
+<section class="hc-hero bl-hero">
+  <div class="wrap">
+    <div class="hc-title">
+      <img src="/assets/img/benchlab-icon.png" alt="" width="256" height="256">
+      <div>
+        <h1>BenchLab</h1>
+        <p class="lead">Keeps the record of a laboratory sitting as you work, and where each tube is stored afterwards. Follow a
+        made-up blood sample from the bench to the freezer, and find it again.</p>
+      </div>
+    </div>
+
+    <div class="hc-demo" id="bl-demo">
+      <div class="hc-bar">
+        <div class="hc-seg" role="group" aria-label="Part of the demo">
+          <button type="button" data-stage="bench" aria-pressed="true">1. Bench</button>
+          <button type="button" data-stage="freezer" aria-pressed="false">2. Freezer</button>
+          <button type="button" data-stage="locate" aria-pressed="false">3. Locate</button>
+        </div>
+        <button type="button" class="hc-run bl-run" id="bl-run">Run the demo</button>
+        <button type="button" class="hc-run" id="bl-reset">Start again</button>
+        <span class="hc-tag">Demo only</span>
+      </div>
+      <p class="bl-say" id="bl-say" role="status"></p>
+      <div class="hc-grid">
+        <div class="hc-pane hc-main">
+          <div id="bl-bench">
+            <h2>Scan the tubes of sample S03</h2>
+            <p class="bl-hint">Choose what the tubes hold, then tap each tube.</p>
+            <div class="bl-chips" id="bl-labels" role="group" aria-label="What the tubes hold"></div>
+            <div class="bl-rack" id="bl-rack"></div>
+            <div class="bl-tools">
+              <div class="bl-card">
+                <h2>Timer</h2>
+                <p class="bl-clock" id="bl-timer">10:00</p>
+                <button type="button" class="bl-btn" id="bl-spin">Start the spin</button>
+                <p class="bl-hint">Runs 60 times faster here.</p>
+              </div>
+              <form class="bl-card" id="bl-calc">
+                <h2>Cell count</h2>
+                <label><span>Cells, million per mL</span><input type="number" name="conc" value="2" min="0" max="1000" step="any" inputmode="decimal"></label>
+                <label><span>Live, %</span><input type="number" name="live" value="90" min="0" max="100" step="any" inputmode="decimal"></label>
+                <label><span>Volume, mL</span><input type="number" name="volume" value="10" min="0" max="1000" step="any" inputmode="decimal"></label>
+                <label><span>Vials</span><input type="number" name="vials" value="6" min="1" max="99" step="1" inputmode="numeric"></label>
+                <p class="bl-result" id="bl-result"></p>
+                <button type="submit" class="bl-btn">Save to the record</button>
+              </form>
+              <form class="bl-card" id="bl-note">
+                <h2>Note</h2>
+                <textarea name="note" rows="3" maxlength="160" aria-label="Note">Clear layers after the spin.</textarea>
+                <button type="submit" class="bl-btn">Add the note</button>
+              </form>
+            </div>
+          </div>
+          <div id="bl-store" hidden>
+            <div id="bl-put">
+              <h2>Put the tubes away</h2>
+              <p class="bl-hint">Tap a tube, then a place in the box. Tubes in the box move the same way, or by dragging.</p>
+              <div class="bl-tray" id="bl-tray"></div>
+            </div>
+            <div id="bl-find" hidden>
+              <h2>Find a tube</h2>
+              <input type="search" id="bl-search" class="bl-search" aria-label="Search by sample, cell type, tube code or place" placeholder="Sample, cell type, tube code or place" autocomplete="off" spellcheck="false" maxlength="60">
+              <div class="bl-chips" id="bl-tries" role="group" aria-label="Searches to try"></div>
+              <ul class="bl-found" id="bl-found"></ul>
+            </div>
+            <div class="bl-store">
+              <div>
+                <div class="hc-head"><h2>Box 2</h2><span id="bl-filled"></span></div>
+                <div class="bl-box" id="bl-box" role="group" aria-label="Box 2, nine rows of nine places"></div>
+              </div>
+              <div>
+                <div class="hc-head"><h2>Freezer A</h2><span>&minus;80 &deg;C</span></div>
+                <div class="bl-freezer" id="bl-freezer" role="group" aria-label="Freezer A: five columns, five blocks, four cells in each"></div>
+                <p class="bl-hint">Tap an empty cell to move Box 2 there.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hc-pane hc-side">
+          <div class="hc-head"><h2>Record of S03</h2><span id="bl-now"></span></div>
+          <ol class="bl-log" id="bl-log"></ol>
+          <p class="bl-hint">A correction is added as a new line, so the earlier one is kept.</p>
+        </div>
+      </div>
+      <noscript><p class="note center">The demo needs JavaScript. The pictures below show the app.</p></noscript>
+    </div>
+    <p class="note center">The samples, codes, times and counts here are made up. This page does not save or send what you type.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">The app</span>
+      <h2>What the full app does</h2>
+      <p>BenchLab was made for people who process and store research samples. It runs on the Mac, iPhone and iPad.</p>
+    </div>
+    <div class="gallery bl-three">
+      <figure><img class="shot" src="/assets/img/benchlab-box.png" alt="BenchLab showing a nine by nine freezer box with made-up tubes, coloured by cell type" width="1600" height="1000" loading="lazy"><figcaption>Boxes drawn as they are.</figcaption></figure>
+      <figure><img class="shot" src="/assets/img/benchlab-locate.png" alt="BenchLab's Locate page listing made-up tubes, each with its code and place" width="1600" height="1000" loading="lazy"><figcaption>Search by sample, code, cell type, box or date.</figcaption></figure>
+      <figure><img class="shot" src="/assets/img/benchlab-coolcell.png" alt="BenchLab showing a CoolCell with twelve places, eight of them filled with made-up tubes" width="1600" height="1000" loading="lazy"><figcaption>CoolCells on the way to storage.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="features">
+      <div class="feature"><h3>At the bench</h3><p>Barcodes and QR codes, photos, typed notes and voice notes written out on the
+      device. Protocol steps are ticked with the time and the person.</p></div>
+      <div class="feature"><h3>In the freezer</h3><p>Freezers of your own design. Tubes can be placed from a photo of the box, and a
+      box's layout can be backed up and printed.</p></div>
+      <div class="feature"><h3>Your records</h3><p>Plain files in a folder you choose, with exports to Excel, CSV and text. No account
+      and no analytics.</p></div>
+    </div>
+    <div class="price-box hc-end">
+      <p class="price">BenchLab is in testing</p>
+      <p>It is not on general release. For questions or access, email
+      <a href="mailto:bmedicineuk@gmail.com?subject=BenchLab">bmedicineuk@gmail.com</a>.</p>
+      <p class="small">Designed and made by Dr Ahmed Alsinbili, B Medicine. BenchLab is a record-keeping tool for research. It is not
+      a medical device.</p>
+    </div>
+  </div>
+</section>
+<script src="/assets/benchlab-demo.js"></script>
