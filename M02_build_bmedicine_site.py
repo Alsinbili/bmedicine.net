@@ -14,9 +14,10 @@ The site lives at https://bmedicine.net, served free by GitHub Pages from github
 Every push to that repository's main branch rebuilds and publishes it (.github/workflows/publish.yml).
 
 The build checks what it can: every internal link and image leads somewhere, no em or en dashes in the text,
-no placeholder left. site/ is what gets published; never edit it by hand.
+no placeholder left. Style sheets and scripts get a version from their content (site.css?v=1a2b3c4d), so a browser
+that kept an older copy fetches the new one. site/ is what gets published; never edit it by hand.
 """
-import datetime, html, re, shutil, sys
+import datetime, hashlib, html, re, shutil, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -60,6 +61,13 @@ def url_for(rel):
     return "/" + rel
 
 
+def with_versions(page):
+    def stamp(m):
+        file = OUT / m.group(2).lstrip("/")
+        return f'{m.group(1)}{m.group(2)}?v={hashlib.sha256(file.read_bytes()).hexdigest()[:8]}"' if file.is_file() else m.group(0)
+    return re.sub(r'((?:href|src)=")(/assets/[^"?#]+\.(?:css|js))"', stamp, page)
+
+
 def build():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -80,6 +88,7 @@ def build():
                   "robots": '<meta name="robots" content="noindex">\n' if meta.get("robots") == "noindex" else "", "path": url_for(rel), "site_url": SITE_URL}
         for key, value in values.items():
             page = page.replace("{{" + key + "}}", html.escape(value, quote=True) if key in ("title", "description") else value)
+        page = with_versions(page)
         target = OUT / rel
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(page, encoding="utf-8")

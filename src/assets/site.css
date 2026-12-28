@@ -225,10 +225,7 @@ section { padding: 88px 0; }
 .hc-pane { padding: 16px 18px; min-width: 0; }
 .hc-side { border-left: 1px solid var(--line); }
 .hc-wide { grid-column: 1 / -1; border-top: 1px solid var(--line); }
-.hc-demo canvas { display: block; width: 100%; }
-#hc-circuit { aspect-ratio: 1160 / 900; }
-#hc-loop { height: 290px; margin-bottom: 18px; }
-#hc-trace { height: 270px; }
+#hc-loop { margin-bottom: 18px; } /* the canvases' sizes are in the page itself: without them the drawing would grow */
 .hc-demo h2 { color: var(--ink); font-size: 1.05rem; font-weight: 700; margin: 0 0 6px; letter-spacing: 0; }
 .hc-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; font-size: .9rem; color: var(--ink-2); }
 .hc-keys { display: inline-flex; gap: 14px; }

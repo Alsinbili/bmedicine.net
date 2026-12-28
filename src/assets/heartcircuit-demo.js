@@ -121,7 +121,7 @@ function throttle(x, y, opening, turn, b) {
 
 // ---- the circuit -------------------------------------------------------------------------------------------------
 const FRAME = R(80, 150, 1160, 900);
-function fit(canvas) { const d = Math.min(3, devicePixelRatio || 1), W = canvas.clientWidth, H = canvas.clientHeight; if (canvas.width !== Math.round(W * d) || canvas.height !== Math.round(H * d)) { canvas.width = Math.round(W * d); canvas.height = Math.round(H * d); } c = canvas.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H); return [W, H]; }
+function fit(canvas) { const d = Math.min(3, devicePixelRatio || 1), W = Math.min(2400, canvas.clientWidth), H = Math.min(2400, canvas.clientHeight); if (canvas.width !== Math.round(W * d) || canvas.height !== Math.round(H * d)) { canvas.width = Math.round(W * d); canvas.height = Math.round(H * d); } c = canvas.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H); return [W, H]; }
 function drawCircuit() {
   const [W, H] = fit($('#hc-circuit')), k = Math.min(W / FRAME.w, H / FRAME.h), small = W < 560; lettering = small ? 1.4 : 1;
   c.translate((W - FRAME.w * k) / 2, (H - FRAME.h * k) / 2); c.scale(k, k); c.translate(-FRAME.x, -FRAME.y);

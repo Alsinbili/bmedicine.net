@@ -14,7 +14,7 @@ or from claude.ai.
 | `src/hub/index.html` | Hub's page; `src/hub/support/`, `privacy/`, `terms/` are the pages App Store Connect links to |
 | `src/privacy/index.html` | The site's own privacy note |
 | `src/apps/privacy/`, `src/apps/support/` | Privacy and support pages of HeartCircuit, Galley, KeyMap and LabGo, for the App Store. Unlisted (`robots: noindex`, no links) until the owner says the apps are out |
-| `src/heartcircuit/index.html` | HeartCircuit's page with a small moving demo (`src/assets/heartcircuit-demo.js`, beats in `heartcircuit-beats.js`), for the owner's CV. Unlisted (`robots: noindex`, no links). No TestFlight link and nothing from Wiley on it. Beats and pictures are remade from `~/LOCAL_STORAGE/M04_assets_build_masters/bmedicine/M06_heartcircuit_demo/` |
+| `src/heartcircuit/index.html` | HeartCircuit's page with a small moving demo (`src/assets/heartcircuit-demo.js`, beats in `heartcircuit-beats.js`). Unlisted (`robots: noindex`, no links). Beats and pictures are remade from `~/LOCAL_STORAGE/M04_assets_build_masters/bmedicine/M06_heartcircuit_demo/` |
 | `src/404.html` | Page not found |
 | `src/assets/site.css` | All styling; colours are variables at the top |
 | `src/assets/img/` | Logo, B mark, favicon, Hub's icon and screenshots (PNG) |
