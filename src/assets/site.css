@@ -202,6 +202,20 @@ section { padding: 88px 0; }
 .qr-card p { margin: 0 0 12px; }
 .qr-card p:last-child { margin-bottom: 0; }
 
+/* The two demos on the first page */
+.demo-head { margin: 64px 0 22px; }
+.demo-head h3 { font-size: 1.6rem; margin: 0 0 4px; }
+.demo-head p { color: var(--ink-2); margin: 0; }
+.demo-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.demo-card { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.demo-card > a { display: block; border-bottom: 1px solid var(--line); }
+.demo-card > a img { display: block; width: 100%; height: auto; }
+.demo-body { padding: 22px 24px 24px; display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
+.demo-body p { color: var(--ink-2); margin: 0 0 18px; }
+.demo-body .btn { margin-top: auto; }
+.demo-body .app-title img { width: 60px; height: 60px; border-radius: 15px; }
+.demo-body .app-title h3 { font-size: 1.35rem; }
+
 /* HeartCircuit's page and its demo */
 .hc-hero { padding: 48px 0 56px; background:
     radial-gradient(circle at 10% 0%, rgba(82, 54, 184, .14), transparent 38%),
@@ -339,6 +353,7 @@ section { padding: 88px 0; }
   .hc-grid { grid-template-columns: minmax(0, 1fr); }
   .hc-side { border-left: 0; border-top: 1px solid var(--line); }
   .bl-three { grid-template-columns: 1fr; }
+  .demo-cards { grid-template-columns: 1fr; }
   .hero { padding: 56px 0 64px; }
   .hero-grid, .app-feature, .about, .highlight, .highlight.flip { grid-template-columns: 1fr; }
   .highlight { gap: 28px; }
