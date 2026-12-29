@@ -1,0 +1,122 @@
+<!--
+title: Congenital hearts in HeartCircuit: a teaching model for adult congenital heart disease | B Medicine
+description: Sixteen hearts, from a hole between the atria to the Fontan circulation, running live in your browser. Change the hole, the narrow place or the lungs and see what follows.
+og_image: achd-demo.png
+body_class: congenital
+robots: noindex
+-->
+<section class="hc-hero">
+  <div class="wrap">
+    <div class="hc-title">
+      <img src="/assets/img/heartcircuit-icon.png" alt="" width="256" height="256">
+      <div>
+        <p class="ac-of"><a href="/heartcircuit/">HeartCircuit</a></p>
+        <h1>Congenital hearts</h1>
+        <p class="lead">The part of the app for adult congenital heart disease (ACHD). Sixteen hearts run from one model:
+        choose one, change the hole, the narrow place or the lungs, and see what follows.</p>
+      </div>
+    </div>
+
+    <div class="hc-demo pc-demo" id="ac-demo">
+      <div class="hc-bar">
+        <div class="hc-seg" role="group" aria-label="Speed">
+          <button type="button" data-speed="0.25" aria-pressed="false">&frac14;&times;</button>
+          <button type="button" data-speed="0.5" aria-pressed="true">&frac12;&times;</button>
+          <button type="button" data-speed="1" aria-pressed="false">1&times;</button>
+        </div>
+        <button type="button" class="hc-run" id="ac-run">Pause</button>
+        <div class="pc-buttons"><button type="button" id="ac-names" aria-pressed="true">Names</button><button type="button" id="ac-ahead">Skip 40 seconds</button></div>
+        <span class="hc-tag">Demo only</span>
+      </div>
+      <div class="pc-try"><div class="pc-buttons" id="ac-hearts" role="group" aria-label="Heart"></div></div>
+      <div class="hc-grid pc-grid">
+        <div class="hc-pane hc-main">
+          <p class="ac-of" id="ac-group"></p>
+          <h2 class="ac-name" id="ac-title"></h2>
+          <p class="pc-note" id="ac-wiring"></p>
+          <canvas id="ac-heart" style="display: block; width: 100%; aspect-ratio: 918 / 876" role="img" aria-label="The heart and its vessels, drawn from the running model. The colour of the blood shows its oxygen"></canvas>
+          <p class="ac-key">Blood colour: oxygen, low <i></i> high. In the chambers: highest pressure of the ventricles, mean pressure of the atria, mmHg.</p>
+        </div>
+        <div class="hc-pane hc-side">
+          <h3>What if?</h3>
+          <div class="pc-buttons" id="ac-tests" role="group" aria-label="Tests"></div>
+          <p class="pc-result ac-why" id="ac-why" role="status"></p>
+          <table class="ac-table"><thead><tr><td></td><th scope="col">Now</th><th scope="col" id="ac-other">Normal</th><td></td></tr></thead><tbody id="ac-numbers"></tbody></table>
+          <h3>Change it yourself</h3>
+          <div id="ac-dials"></div>
+        </div>
+        <div class="hc-pane hc-wide pc-wide">
+          <div class="hc-head"><h2>Pressures</h2><div class="pc-buttons" id="ac-charts" role="group" aria-label="Chart"></div></div>
+          <canvas id="ac-paper" style="display: block; width: 100%; height: 300px" role="img" aria-label="Pressures of the running heart"></canvas>
+        </div>
+        <div class="hc-pane hc-wide pc-text">
+          <div class="hc-words">
+            <div><p class="hc-look">What happens</p><p id="ac-story"></p></div>
+            <div><p class="hc-look">Look for</p><ul id="ac-signs"></ul></div>
+          </div>
+        </div>
+      </div>
+      <noscript><p class="note center">The demo needs JavaScript. The figures below show some of what the app holds.</p></noscript>
+    </div>
+    <p class="note center">The model of the app runs in this page. The hearts are examples with simplified values, and the
+    drawing is a scheme, not to scale. It is for teaching, not for decisions about patients.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">In the app</span>
+      <h2>Figures and movies</h2>
+      <p>27 figures explain the wiring, the pressures and the operations. 23 of them also have a movie of one beat.</p>
+    </div>
+    <div class="gallery ac-gallery">
+      <figure><img class="shot" src="/assets/img/achd-figure-fallot.png" alt="Figure from the app: the four features of the tetralogy of Fallot" width="1600" height="900" loading="lazy"><figcaption>Tetralogy of Fallot: the four features</figcaption></figure>
+      <figure><img class="shot" src="/assets/img/achd-figure-coarctation.png" alt="Figure from the app: coarctation of the aorta with two pressures" width="1600" height="900" loading="lazy"><figcaption>Coarctation: one aorta, two pressures</figcaption></figure>
+      <figure><img class="shot" src="/assets/img/achd-figure-transposition.png" alt="Figure from the app: transposition as two circles" width="1600" height="900" loading="lazy"><figcaption>Transposition: two circles that hardly meet</figcaption></figure>
+      <figure><img class="shot" src="/assets/img/achd-figure-fontan.png" alt="Figure from the app: the Fontan circulation" width="1600" height="900" loading="lazy"><figcaption>Fontan: no pump before the lungs</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">In the app</span>
+      <h2>Echo signs, simulated</h2>
+      <p>44 short movies show what to look for on the echo, with the signs written beside the picture and a voice that
+      explains them. The pictures are simulations, not recordings of patients.</p>
+    </div>
+    <div class="gallery ac-echoes">
+      <figure><img class="shot" src="/assets/img/achd-echo-fallot.png" alt="Simulated echo of the tetralogy of Fallot in the long axis" width="1400" height="590" loading="lazy"><figcaption>Fallot before repair: the aorta rides over the septum</figcaption></figure>
+      <figure><img class="shot" src="/assets/img/achd-echo-ebstein.png" alt="Simulated echo of Ebstein anomaly in the four-chamber view" width="1400" height="590" loading="lazy"><figcaption>Ebstein anomaly: the valve starts too near the apex</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Learning</span>
+      <h2>Seven lessons on the live model</h2>
+    </div>
+    <ol class="ac-lessons">
+      <li><b>Name each part by its own features.</b> How to tell a right ventricle from a left one, wherever it sits</li>
+      <li><b>A hole between the atria.</b> Why the right heart grows, and why it can matter late in life</li>
+      <li><b>Coarctation: one aorta, two pressures.</b> The arm, the leg, the side vessels and the diastolic tail</li>
+      <li><b>Fallot: one fault, four features.</b> Before the repair, the blue spell, and the leak that the repair leaves</li>
+      <li><b>Ebstein: a valve in the wrong place.</b> The low valve, the hole as a way out, and what closing it does</li>
+      <li><b>Transposition: follow the two streams.</b> Two circles side by side, three operations, and the heart that corrects itself</li>
+      <li><b>From one ventricle to the Fontan circulation.</b> An even split, then the veins straight to the lungs, step by step</li>
+    </ol>
+    <div class="price-box hc-end">
+      <p class="price">HeartCircuit is in testing</p>
+      <p>It is a Mac app and is not on general release. For questions or access, email
+      <a href="mailto:bmedicineuk@gmail.com?subject=HeartCircuit">bmedicineuk@gmail.com</a>.</p>
+      <p class="small">Designed and made by Dr Ahmed Alsinbili, B Medicine. HeartCircuit is not a medical device.</p>
+    </div>
+  </div>
+</section>
+<script src="/assets/achd-data.js"></script>
+<script src="/assets/achd-engine.js"></script>
+<script src="/assets/achd-demo.js"></script>

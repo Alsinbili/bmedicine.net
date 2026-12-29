@@ -318,6 +318,65 @@ section { padding: 88px 0; }
 #bl-demo button:focus-visible, #bl-demo input:focus-visible, #bl-demo textarea:focus-visible { outline: 3px solid #0A5FC4; outline-offset: 1px; }
 @media (prefers-reduced-motion: reduce) { .bl-tube.now, .bl-cell.found { animation: none; } }
 
+/* PaceCircuit's page and its demo (shares the .hc- frame) */
+.pc-hero { background: radial-gradient(1000px 460px at 82% -8%, rgba(72, 130, 240, .12), transparent 65%), radial-gradient(900px 440px at 5% 0%, rgba(188, 25, 34, .10), transparent 60%), var(--paper); }
+.pc-pick { display: inline-flex; align-items: center; gap: 8px; font-size: .92rem; font-weight: 600; color: var(--slate); }
+.pc-pick select { font: inherit; font-weight: 500; color: var(--ink); background: var(--white); border: 1px solid #B9C4CF; border-radius: 9px; padding: 6px 8px; min-height: 42px; max-width: 250px; }
+.pc-try { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.pc-try p { margin: 10px 0 0; font-size: .96rem; color: var(--ink-2); min-height: 1.6em; }
+.pc-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.hc-demo .pc-buttons button { font: inherit; font-size: .9rem; font-weight: 600; color: var(--slate); background: var(--white); border: 1px solid #C6D0DA; border-radius: 9px; padding: 5px 12px; min-height: 38px; cursor: pointer; }
+.hc-demo .pc-buttons button:hover { border-color: var(--red); color: var(--red); }
+.hc-demo .pc-buttons button[aria-pressed="true"] { background: var(--slate); border-color: var(--slate); color: var(--white); }
+.hc-demo .pc-try button[aria-pressed="true"] { background: var(--red); border-color: var(--red); }
+.hc-demo .pc-buttons button:disabled { opacity: .45; cursor: default; }
+.pc-show { margin-top: 10px; }
+.pc-grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+.pc-numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin: 0 0 10px; }
+.pc-numbers dt, .pc-numbers dd { margin: 0; font-size: .84rem; color: var(--ink-2); line-height: 1.35; }
+.pc-numbers b { font-size: 1.25rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+.pc-note { font-size: .9rem; color: var(--ink-2); margin: 0 0 10px; line-height: 1.45; }
+.pc-tabs, .pc-modes { display: flex; margin-bottom: 12px; }
+.pc-tabs button, .pc-modes button { flex: 1; font: inherit; font-size: .92rem; font-weight: 600; color: var(--slate); background: transparent; border: 0; border-radius: 8px; padding: 6px 8px; min-height: 40px; cursor: pointer; }
+.pc-panel { height: 440px; overflow-y: auto; padding: 2px 4px 2px 0; }
+.pc-panel h3 { font-size: 1rem; margin: 18px 0 4px; }
+.pc-panel .pc-buttons { margin-bottom: 12px; }
+.pc-dial { display: block; margin-bottom: 9px; font-size: .9rem; color: var(--ink-2); }
+.pc-dial span { display: flex; justify-content: space-between; gap: 10px; }
+.pc-dial output { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pc-dial input { display: block; width: 100%; height: 26px; margin: 0; accent-color: var(--red); }
+.pc-result { font-size: .95rem; background: #EEF3F8; border-radius: 10px; padding: 10px 12px; margin: 0; }
+#pc-state { font-weight: 600; color: var(--ink); }
+#pc-log { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.45; color: var(--ink-2); }
+#pc-log li { padding: 7px 0; border-top: 1px solid var(--line); } #pc-log b { color: var(--ink); }
+#pc-strip { cursor: pointer; }
+.pc-why { margin: 10px 0 0; min-height: 3.3em; font-size: .97rem; line-height: 1.55; color: #2B333C; }
+.pc-why b { color: var(--white); background: #2F6B45; border-radius: 6px; padding: 1px 7px; font-size: .88rem; }
+.pc-why[data-side="A"] b { background: #2B66BD; } .pc-why[data-side="V"] b { background: #C02634; }
+.pc-text .hc-words { margin-top: 0; min-height: 0; }
+.pc-text ul + .hc-look { margin-top: 14px; }
+.pc-parts { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.pc-parts ul, .pc-lessons ul { margin: 0; padding-left: 1.1em; } .pc-parts li { margin-bottom: .35em; }
+.pc-parts .small { margin: .6em 0 0; }
+.pc-lessons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.pc-lessons h3 { font-size: 1.05rem; } .pc-lessons li { margin-bottom: .3em; font-size: .97rem; }
+.pc-cases { max-width: 46em; margin: 28px auto 0; text-align: center; }
+
+/* HeartCircuit's congenital hearts (shares the .hc- frame and the .pc- controls) */
+.ac-of { margin: 0; font-weight: 600; font-size: .95rem; }
+.ac-name { font-size: 1.35rem; margin: 0 0 2px; }
+.hc-demo #ac-hearts button[aria-pressed="true"] { background: var(--red); border-color: var(--red); }
+.ac-key { font-size: .85rem; color: var(--ink-2); margin: 8px 0 0; }
+.ac-key i { display: inline-block; width: 64px; height: 10px; border-radius: 3px; margin: 0 3px; background: linear-gradient(90deg, #5236B8, #D61E1E); }
+.congenital .hc-side h3 { font-size: 1rem; margin: 18px 0 8px; } .congenital .hc-side h3:first-child { margin-top: 0; }
+.ac-why { margin-top: 12px; min-height: 3.2em; line-height: 1.5; }
+.ac-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: .92rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.ac-table th, .ac-table td { padding: 5px 4px; border-bottom: 1px solid var(--line); text-align: right; font-weight: 400; color: var(--ink-2); }
+.ac-table tbody th { text-align: left; } .ac-table thead th { font-weight: 600; } .ac-table td:nth-child(2) { font-weight: 700; color: var(--ink); } .ac-table td:last-child { text-align: left; font-size: .82rem; width: 3.6em; }
+.ac-table .watched { background: #FFF3DC; } .ac-table .watched th { color: var(--ink); font-weight: 600; }
+.ac-gallery { grid-template-columns: 1fr 1fr; } .ac-gallery .shot { background: #fff; }
+.ac-lessons { max-width: 46em; margin: 0 auto; padding-left: 1.4em; } .ac-lessons li { margin-bottom: .7em; }
+
 /* Prose pages (privacy, terms, support) */
 .prose { max-width: 760px; margin: 0 auto; padding: 64px 24px 88px; }
 .prose h1 { font-size: clamp(2rem, 4vw, 2.8rem); }
@@ -353,6 +412,8 @@ section { padding: 88px 0; }
   .hc-grid { grid-template-columns: minmax(0, 1fr); }
   .hc-side { border-left: 0; border-top: 1px solid var(--line); }
   .bl-three { grid-template-columns: 1fr; }
+  .pc-grid { grid-template-columns: minmax(0, 1fr); } .pc-wide { order: 1; } .pc-grid .hc-side { order: 2; } .pc-text { order: 3; } .hc-main { order: 0; }
+  .pc-panel { height: auto; max-height: none; } .pc-parts { grid-template-columns: 1fr; } .pc-lessons { grid-template-columns: 1fr 1fr; }
   .demo-cards { grid-template-columns: 1fr; }
   .hero { padding: 56px 0 64px; }
   .hero-grid, .app-feature, .about, .highlight, .highlight.flip { grid-template-columns: 1fr; }
@@ -375,6 +436,9 @@ section { padding: 88px 0; }
   .hc-tag { margin-left: 0; }
   .hc-pane { padding: 12px 10px; }
   .hc-words { grid-template-columns: 1fr; gap: 8px; }
+  .ac-gallery { grid-template-columns: 1fr; }
+  .pc-pick { width: 100%; justify-content: space-between; } .pc-pick select { max-width: none; flex: 1; min-width: 0; width: 0; }
+  .pc-try { padding: 10px; overflow: hidden; } .pc-try .pc-buttons { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; } .pc-try button { flex: none; } .pc-lessons { grid-template-columns: 1fr; }
   .bl-rack { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .bl-tools, .bl-store { grid-template-columns: 1fr; }
   .bl-cell b { font-size: .7rem; } .bl-cell small { font-size: .56rem; }

@@ -1,0 +1,152 @@
+<!--
+title: PaceCircuit: a teaching model of pacemakers and defibrillators | B Medicine
+description: PaceCircuit is a live teaching model of the heart and an implanted device. Try it in your browser: choose a rhythm and a device, change the settings and read why each pulse was given.
+og_image: pacecircuit-demo.png
+body_class: pacecircuit
+robots: noindex
+-->
+<section class="hc-hero pc-hero">
+  <div class="wrap">
+    <div class="hc-title">
+      <img src="/assets/img/pacecircuit-icon.png" alt="" width="256" height="256">
+      <div>
+        <h1>PaceCircuit</h1>
+        <p class="lead">A live teaching model of the heart and an implanted device, for learning pacemakers and
+        defibrillators. Choose a rhythm and a device, change the settings, and read why each pulse was given or held
+        back.</p>
+      </div>
+    </div>
+
+    <div class="hc-demo pc-demo" id="pc-demo" data-img="/assets/img/pacecircuit-">
+      <div class="hc-bar">
+        <label class="pc-pick">Patient <select id="pc-patient"></select></label>
+        <label class="pc-pick">Device <select id="pc-device"></select></label>
+        <div class="hc-seg" role="group" aria-label="Speed">
+          <button type="button" data-speed="0.25" aria-pressed="false">&frac14;&times;</button>
+          <button type="button" data-speed="0.5" aria-pressed="false">&frac12;&times;</button>
+          <button type="button" data-speed="1" aria-pressed="true">1&times;</button>
+        </div>
+        <button type="button" class="hc-run" id="pc-run">Pause</button>
+        <span class="hc-tag">Demo only</span>
+      </div>
+      <div class="pc-try"><div class="pc-buttons" id="pc-try" role="group" aria-label="Examples"></div><p id="pc-tip" role="status"></p></div>
+      <div class="hc-grid pc-grid">
+        <div class="hc-pane hc-main">
+          <div class="pc-stage" style="position: relative; aspect-ratio: 4 / 3">
+            <canvas id="pc-heart" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%" role="img" aria-label="A heart cut open, with the implanted device and its leads. It beats with the rhythm, and lights up as the wave crosses it"></canvas>
+            <canvas id="pc-top" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%" aria-hidden="true"></canvas>
+          </div>
+          <div class="pc-buttons pc-show"><button type="button" id="pc-names" aria-pressed="true">Names</button><button type="button" id="pc-wiring" aria-pressed="true">Conduction system</button></div>
+        </div>
+        <div class="hc-pane hc-side">
+          <dl class="pc-numbers">
+            <div><dt>Ventricular rate</dt><dd><b id="pc-rate">0</b> /min</dd></div>
+            <div><dt>Pressure</dt><dd><b id="pc-bp">0</b> mmHg</dd></div>
+            <div><dt>Output</dt><dd><b id="pc-out">0</b> L/min</dd></div>
+            <div><dt>Beats paced</dt><dd><b id="pc-paced">0%</b></dd></div>
+          </dl>
+          <p class="pc-note">Working as: <b id="pc-mode"></b></p>
+          <div class="hc-seg pc-tabs" role="group" aria-label="Programmer">
+            <button type="button" data-tab="settings" aria-pressed="true">Settings</button>
+            <button type="button" data-tab="tests" aria-pressed="false">Tests</button>
+            <button type="button" data-tab="log" aria-pressed="false">Logbook</button>
+          </div>
+          <div class="pc-panel" id="pc-panel"></div>
+        </div>
+        <div class="hc-pane hc-wide pc-wide">
+          <div class="hc-head"><h2>Tracings and markers</h2><span>Tap a marker to stop and read why</span></div>
+          <canvas id="pc-strip" style="display: block; width: 100%; height: 430px" role="img" aria-label="Electrocardiogram, the signals of the leads, the device's markers and timers, and the blood pressure over the last seconds"></canvas>
+          <p class="pc-why" id="pc-why"></p>
+        </div>
+        <div class="hc-pane hc-wide pc-text">
+          <div class="hc-words">
+            <div><h2 id="pc-title"></h2><p class="hc-machine" id="pc-line"></p><p id="pc-story"></p></div>
+            <div><p class="hc-look">Look for</p><ul id="pc-signs"></ul><p class="hc-look">The device</p><p id="pc-kind"></p></div>
+          </div>
+        </div>
+      </div>
+      <noscript><p class="note center">The demo needs JavaScript. The list below shows what the app holds.</p></noscript>
+    </div>
+    <p class="note center">The model of the app runs in this page. Patients, tracings and devices are simulated, with simplified
+    values, and no maker's product is shown. It is for teaching, not for decisions about patients or for programming a device.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">The app</span>
+      <h2>What the app holds</h2>
+      <p>The demo above has 26 rhythms, eight devices and a part of the programmer. This is the full list.</p>
+    </div>
+    <div class="pc-parts">
+      <div class="feature"><h3>30 rhythms</h3>
+        <ul>
+          <li><b>Slow:</b> sinus node disease, Wenckebach, 2:1 and complete block, slow atrial fibrillation</li>
+          <li><b>Testing a device:</b> flutter, conduction backwards, extra beats</li>
+          <li><b>Weak heart:</b> left bundle branch block, fibrillation, complete block</li>
+          <li><b>Fast:</b> VT that pacing ends and VT that it does not, VF, slow VT, short runs</li>
+          <li><b>Wrong shocks:</b> fast atrial fibrillation, exercise, T waves counted, QRS counted twice, a broken lead</li>
+          <li><b>Virtual patients:</b> four patients built from the description of SimICD (Lydon and others, EMBC 2025)</li>
+        </ul></div>
+      <div class="feature"><h3>12 device choices</h3>
+        <ul>
+          <li>No device</li>
+          <li>Pacemaker with a ventricular lead, an atrial lead, or both</li>
+          <li>Defibrillator with one lead or two</li>
+          <li>CRT pacemaker and CRT defibrillator</li>
+          <li>Leadless pacemaker *</li>
+          <li>Defibrillator under the skin *</li>
+          <li>Lead at the bundle of His *</li>
+          <li>Lead at the left bundle branch *</li>
+        </ul>
+        <p class="small">* In the app only.</p></div>
+      <div class="feature"><h3>The programmer</h3>
+        <ul>
+          <li><b>Overview:</b> battery, resistance, signals and thresholds, lead by lead</li>
+          <li><b>Settings:</b> new values wait until they are programmed, with cautions where two do not fit together</li>
+          <li><b>Tests:</b> threshold, strength-duration curve, sensing, the heart's own rhythm, rescue pacing</li>
+          <li><b>Events:</b> logbook, stored strips and counters</li>
+          <li><b>Special:</b> magnet, MRI, diathermy, noise and lead faults</li>
+        </ul></div>
+      <div class="feature"><h3>The tracings</h3>
+        <ul>
+          <li>ECG leads I, II and V1</li>
+          <li>The signal of each lead</li>
+          <li>Markers, each with its reason</li>
+          <li>The timers of the device as bars</li>
+          <li>Blood pressure and output</li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Learning</span>
+      <h2>18 lessons and 12 cases</h2>
+      <p>The lessons run on the live model: a few steps, questions, and tasks to do with the programmer.</p>
+    </div>
+    <div class="pc-lessons">
+      <div><h3>The basics</h3><ul><li>How a heartbeat travels</li><li>When the wiring fails</li><li>A pacemaker waits and listens</li><li>Does the heart answer?</li><li>What does the device hear?</li></ul></div>
+      <div><h3>Two leads</h3><ul><li>Two leads work together</li><li>The upper rate</li><li>A loop with itself</li><li>When one lead misleads the other</li><li>When the atrium races</li></ul></div>
+      <div><h3>Fast rhythms and CRT</h3><ul><li>A defibrillator counts</li><li>The shock</li><li>The wrong shock</li><li>Two sides together</li></ul></div>
+      <div><h3>Newer devices and checks</h3><ul><li>A capsule without leads</li><li>A defibrillator under the skin</li><li>Pacing the heart's own wiring</li><li>Checking a device</li></ul></div>
+    </div>
+    <p class="pc-cases">In the cases a patient has a complaint, for example “Fainted two days after the implant” or “Shocks on the
+    sofa”. The learner finds what is wrong, puts it right with the programmer, and sees what follows.</p>
+    <div class="price-box hc-end">
+      <p class="price">PaceCircuit is in testing</p>
+      <p>It is a Mac app and is not on general release. For questions or access, email
+      <a href="mailto:bmedicineuk@gmail.com?subject=PaceCircuit">bmedicineuk@gmail.com</a>.</p>
+      <p class="small">Designed and made by Dr Ahmed Alsinbili, B Medicine. PaceCircuit is not a medical device.</p>
+    </div>
+    <p class="note center">Heart picture: made from “Heart interior” by <a href="https://smart.servier.com">Servier Medical Art</a>,
+    licensed under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Changed: given depth, tissue colours and
+    light, with the leads, vein and device added; here it is also made to move.</p>
+  </div>
+</section>
+<script src="/assets/pacecircuit-data.js"></script>
+<script src="/assets/pacecircuit-engine.js"></script>
+<script src="/assets/pacecircuit-demo.js"></script>
