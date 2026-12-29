@@ -7,61 +7,64 @@ robots: noindex
 -->
 <section class="hc-hero pc-hero">
   <div class="wrap">
-    <div class="hc-title">
-      <img src="/assets/img/pacecircuit-icon.png" alt="" width="256" height="256">
-      <div>
-        <h1>PaceCircuit</h1>
-        <p class="lead">A live teaching model of the heart and an implanted device, for learning pacemakers and
-        defibrillators. Choose a rhythm and a device, change the settings, and read why each pulse was given or held
-        back.</p>
-      </div>
+    <div class="pc-title">
+      <h1>PaceCircuit</h1>
+      <p class="lead">A live teaching monitor for pacemakers and defibrillators. Choose a rhythm and a device, change the
+      settings, and read why each pulse was given or held back.</p>
     </div>
 
-    <div class="hc-demo pc-demo" id="pc-demo" data-img="/assets/img/pacecircuit-">
-      <div class="hc-bar">
-        <label class="pc-pick">Patient <select id="pc-patient"></select></label>
-        <label class="pc-pick">Device <select id="pc-device"></select></label>
-        <div class="hc-seg" role="group" aria-label="Speed">
-          <button type="button" data-speed="0.25" aria-pressed="false">&frac14;&times;</button>
-          <button type="button" data-speed="0.5" aria-pressed="false">&frac12;&times;</button>
-          <button type="button" data-speed="1" aria-pressed="true">1&times;</button>
-        </div>
-        <button type="button" class="hc-run" id="pc-run">Pause</button>
-        <span class="hc-tag">Demo only</span>
-      </div>
-      <div class="pc-try"><div class="pc-buttons" id="pc-try" role="group" aria-label="Examples"></div><p id="pc-tip" role="status"></p></div>
-      <div class="hc-grid pc-grid">
-        <div class="hc-pane hc-main">
-          <div class="pc-stage" style="position: relative; aspect-ratio: 4 / 3">
-            <canvas id="pc-heart" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%" role="img" aria-label="A heart cut open, with the implanted device and its leads. It beats with the rhythm, and lights up as the wave crosses it"></canvas>
-            <canvas id="pc-top" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%" aria-hidden="true"></canvas>
+    <div class="pc-demo" id="pc-demo" data-img="/assets/img/pacecircuit-">
+      <div class="pc-monitor">
+        <div class="pc-handle" aria-hidden="true"></div>
+        <div class="pc-screen">
+          <div class="pc-top"><b id="pc-name"></b><span id="pc-mode"></span><strong id="pc-alarm" role="status"></strong><span class="pc-sim">Simulated</span></div>
+          <div class="pc-view">
+            <canvas id="pc-strip" role="img" aria-label="Electrocardiogram, the signals of the leads, the device's markers and timers, and the blood pressure over the last seconds"></canvas>
+            <dl class="pc-numbers">
+              <div class="rate"><dt>Rate <small>/min</small></dt><dd id="pc-rate">0</dd></div>
+              <div class="bp"><dt>Pressure <small>mmHg</small></dt><dd id="pc-bp">0</dd></div>
+              <div class="out"><dt>Output <small>L/min</small></dt><dd id="pc-out">0</dd></div>
+              <div class="paced"><dt>Beats paced</dt><dd id="pc-paced">0%</dd></div>
+            </dl>
           </div>
-          <div class="pc-buttons pc-show"><button type="button" id="pc-names" aria-pressed="true">Names</button><button type="button" id="pc-wiring" aria-pressed="true">Conduction system</button></div>
-        </div>
-        <div class="hc-pane hc-side">
-          <dl class="pc-numbers">
-            <div><dt>Ventricular rate</dt><dd><b id="pc-rate">0</b> /min</dd></div>
-            <div><dt>Pressure</dt><dd><b id="pc-bp">0</b> mmHg</dd></div>
-            <div><dt>Output</dt><dd><b id="pc-out">0</b> L/min</dd></div>
-            <div><dt>Beats paced</dt><dd><b id="pc-paced">0%</b></dd></div>
-          </dl>
-          <p class="pc-note">Working as: <b id="pc-mode"></b></p>
-          <div class="hc-seg pc-tabs" role="group" aria-label="Programmer">
-            <button type="button" data-tab="settings" aria-pressed="true">Settings</button>
-            <button type="button" data-tab="tests" aria-pressed="false">Tests</button>
-            <button type="button" data-tab="log" aria-pressed="false">Logbook</button>
-          </div>
-          <div class="pc-panel" id="pc-panel"></div>
-        </div>
-        <div class="hc-pane hc-wide pc-wide">
-          <div class="hc-head"><h2>Tracings and markers</h2><span>Tap a marker to stop and read why</span></div>
-          <canvas id="pc-strip" style="display: block; width: 100%; height: 430px" role="img" aria-label="Electrocardiogram, the signals of the leads, the device's markers and timers, and the blood pressure over the last seconds"></canvas>
           <p class="pc-why" id="pc-why"></p>
         </div>
-        <div class="hc-pane hc-wide pc-text">
-          <div class="hc-words">
-            <div><h2 id="pc-title"></h2><p class="hc-machine" id="pc-line"></p><p id="pc-story"></p></div>
-            <div><p class="hc-look">Look for</p><ul id="pc-signs"></ul><p class="hc-look">The device</p><p id="pc-kind"></p></div>
+        <div class="pc-deck">
+          <button type="button" class="pc-run" id="pc-run">Freeze</button>
+          <div class="pc-speed" role="group" aria-label="Speed">
+            <button type="button" data-speed="0.25" aria-pressed="false">&frac14;&times;</button>
+            <button type="button" data-speed="0.5" aria-pressed="false">&frac12;&times;</button>
+            <button type="button" data-speed="1" aria-pressed="true">1&times;</button>
+          </div>
+          <div class="pc-keys" id="pc-keys" role="group" aria-label="Events"></div>
+        </div>
+        <div class="pc-plate" aria-hidden="true"><i></i>PaceCircuit<span>Demo only</span></div>
+      </div>
+
+      <div class="pc-controls">
+        <div class="pc-choose">
+          <label class="pc-pick">Patient <select id="pc-patient"></select></label>
+          <label class="pc-pick">Device <select id="pc-device"></select></label>
+        </div>
+        <div class="pc-try"><div class="pc-buttons" id="pc-try" role="group" aria-label="Examples"></div><p id="pc-tip" role="status"></p></div>
+        <div class="pc-grid">
+          <div class="pc-programmer">
+            <div class="hc-seg pc-tabs" role="group" aria-label="Programmer">
+              <button type="button" data-tab="settings" aria-pressed="true">Settings</button>
+              <button type="button" data-tab="tests" aria-pressed="false">Threshold test</button>
+              <button type="button" data-tab="log" aria-pressed="false">Logbook</button>
+            </div>
+            <div class="pc-panel" id="pc-panel"></div>
+          </div>
+          <div class="pc-patient">
+            <div class="pc-stage">
+              <canvas id="pc-heart" role="img" aria-label="The beating heart with its conduction system, the leads and the device"></canvas>
+              <canvas id="pc-top" aria-hidden="true"></canvas>
+              <button type="button" id="pc-names" aria-pressed="true">Names</button>
+            </div>
+            <p class="pc-credit">Created in <a href="https://BioRender.com">BioRender</a>. Alsinbili, A. (2026). Set in motion for this page.</p>
+            <h2 id="pc-title"></h2><p class="hc-machine" id="pc-line"></p><p id="pc-story"></p>
+            <p class="hc-look">Look for</p><ul id="pc-signs"></ul><p class="hc-look">The device</p><p id="pc-kind"></p>
           </div>
         </div>
       </div>
@@ -142,9 +145,6 @@ robots: noindex
       <a href="mailto:bmedicineuk@gmail.com?subject=PaceCircuit">bmedicineuk@gmail.com</a>.</p>
       <p class="small">Designed and made by Dr Ahmed Alsinbili, B Medicine. PaceCircuit is not a medical device.</p>
     </div>
-    <p class="note center">Heart picture: made from “Heart interior” by <a href="https://smart.servier.com">Servier Medical Art</a>,
-    licensed under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Changed: given depth, tissue colours and
-    light, with the leads, vein and device added; here it is also made to move.</p>
   </div>
 </section>
 <script src="/assets/pacecircuit-data.js"></script>
